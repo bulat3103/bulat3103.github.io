@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#555a50">
+    <title>Б и И — приглашение на свадьбу</title>
+    <meta name="description" content="Откройте конверт с нашим свадебным приглашением.">
+    <link rel="preload" href="wedding-swans.png" as="image" fetchpriority="low">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+    <script defer src="https://forms.yandex.ru/_static/embed.js"></script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: light;
+            font-family: Georgia, serif;
+            background: #dbd8ce;
+            color: #fcf7e9;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100svh;
+            margin: 0;
+            padding: 1.25rem;
+            background: radial-gradient(ellipse at 50% 24%, #f3eee2, #d0cec1);
+        }
+
+        .cover,
+        .invitation-page {
+            grid-area: 1 / 1;
+            position: relative;
+            isolation: isolate;
+            container-type: inline-size;
+            overflow: hidden;
+            width: min(100%, 31.25rem, max(24rem, 57svh));
+            box-shadow: 0 1.25rem 3rem #38382e38, 0 0 0 1px #fffbebbd;
+            font-family: "Cormorant Garamond", "Times New Roman", serif;
+            text-align: center;
+        }
+
+        .cover {
+            aspect-ratio: 0.58;
+            background: #54584d;
+        }
+
+        .cover[inert]:not([hidden]) {
+            position: fixed;
+            top: var(--exit-top);
+            left: var(--exit-left);
+            width: var(--exit-width);
+        }
+
+        .cover h1 {
+            position: absolute;
+            z-index: 1;
+            inset: 30% 14% auto;
+            margin: 0;
+            font-size: clamp(1rem, 4.15cqw, 1.35rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: 0.045em;
+            text-shadow: 0 1px 5px #25271d, 0 1px 13px #25271d;
+        }
+
+        .cover h1 span {
+            display: block;
+        }
+
+        .scene {
+            position: absolute;
+            top: -7cqw;
+            left: 50%;
+            width: 114%;
+            aspect-ratio: 1080 / 1812;
+            transform: translateX(-50%);
+        }
+
+        .scene > img, .scene::after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .scene > img {
+            display: block;
+            mask-image: linear-gradient(#000 82%, transparent);
+        }
+
+        .scene::after {
+            background: linear-gradient(transparent 19%, #262a2463 30%, #262a2452 34%,
+                                        transparent 40% 65%, #24291f96 73%, #24291f80 85%,
+                                        transparent);
+            pointer-events: none;
+            content: "";
+        }
+
+        .envelope {
+            --envelope-photo: url("wedding-cover.jpg");
+            --envelope-photo-x: 51.6%;
+            --envelope-photo-y: 53.78%;
+            --envelope-photo-size: 136.15% 367.65%;
+            --envelope-photo-crop: var(--envelope-photo) var(--envelope-photo-x) var(--envelope-photo-y)
+                / var(--envelope-photo-size) no-repeat;
+            --flap-shape: polygon(
+                0 0, 100% 0, 100% 18%, 96% 22%, 93% 29%, 88% 34%, 84% 42%,
+                78% 47%, 73% 55%, 67% 61%, 62% 71%, 55% 78%, 50% 79%,
+                44% 82%, 38% 76%, 34% 68%, 29% 62%, 24% 56%, 19% 47%,
+                14% 43%, 10% 33%, 5% 28%, 2% 22%, 0 16%
+            );
+            position: absolute;
+            z-index: 1;
+            top: 39.15%;
+            left: 13.7%;
+            width: 73.45%;
+            height: 27.2%;
+            container-type: inline-size;
+            padding: 0;
+            border: 0;
+            border-radius: 0.2rem;
+            background: transparent;
+            perspective: 120cqw;
+            cursor: pointer;
+        }
+
+        .envelope:focus-visible {
+            outline: 2px solid #fffbed;
+            outline-offset: 5px;
+        }
+
+        .envelope-interior,
+        .envelope-pocket,
+        .envelope-flap,
+        .envelope-flap-front,
+        .envelope-flap-back {
+            position: absolute;
+            inset: 0;
+        }
+
+        .envelope-interior,
+        .envelope-pocket,
+        .envelope-flap-back {
+            visibility: hidden;
+        }
+
+        .envelope-interior {
+            border-radius: 0.15rem;
+            overflow: hidden;
+            background: var(--envelope-photo-crop);
+        }
+
+        .envelope-paper,
+        .envelope-paper-center,
+        .envelope-paper::before,
+        .envelope-paper::after {
+            position: absolute;
+            inset: 0;
+        }
+
+        .envelope-paper {
+            /* Blend the replacement paper into the original pocket below the old lace. */
+            mask-image:
+                linear-gradient(220deg, #000 69.5%, transparent 73.9%),
+                linear-gradient(140deg, #000 70.5%, transparent 74.2%),
+                linear-gradient(#000 84%, transparent 92%);
+            mask-composite: intersect;
+        }
+
+        .envelope-paper-center {
+            clip-path: inset(0 22%);
+            background: var(--envelope-photo) var(--envelope-photo-x) calc(var(--envelope-photo-y) + 19.4cqw)
+                / var(--envelope-photo-size) no-repeat;
+            mask-image: linear-gradient(transparent 33%, #000 43%);
+        }
+
+        .envelope-paper::before,
+        .envelope-paper::after {
+            z-index: 1;
+            background: var(--envelope-photo) calc(var(--envelope-photo-x) + var(--paper-offset)) var(--envelope-photo-y)
+                / var(--envelope-photo-size) no-repeat;
+            mask-image:
+                linear-gradient(to var(--paper-mask-direction), #000 24%, transparent 31%),
+                linear-gradient(#000 61%, transparent 67%);
+            mask-composite: intersect;
+            content: "";
+        }
+
+        .envelope-paper::before {
+            --paper-offset: -25cqw;
+            --paper-mask-direction: right;
+        }
+
+        .envelope-paper::after {
+            --paper-offset: 25cqw;
+            --paper-mask-direction: left;
+        }
+
+        .envelope-pocket {
+            z-index: 3;
+            clip-path: polygon(0 6%, 45% 56%, 50% 59%, 55% 56%, 100% 6%, 100% 6.6%,
+                55% 56.6%, 50% 59.6%, 45% 56.6%, 0 6.6%);
+            background: #9a85763d;
+        }
+
+        .envelope-flap {
+            z-index: 4;
+            transform-origin: 50% 0;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-flap-front,
+        .envelope-flap-back {
+            backface-visibility: hidden;
+        }
+
+        .envelope-flap-back {
+            transform: rotateY(180deg);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .envelope.is-opening .envelope-interior,
+            .envelope.is-opening .envelope-pocket,
+            .envelope.is-opening .envelope-flap-back {
+                visibility: visible;
+            }
+
+            .envelope.is-opening :is(.envelope-flap-front, .envelope-flap-back) {
+                clip-path: var(--flap-shape);
+                /* Both faces use the photographed paper and lace. */
+                background: var(--envelope-photo-crop);
+            }
+
+            .envelope.is-opening .envelope-flap {
+                animation: lift-flap 700ms ease-in-out both;
+            }
+        }
+
+        @keyframes lift-flap {
+            0% { transform: rotateX(0deg); z-index: 4; }
+            48% { transform: rotateX(86deg); z-index: 4; }
+            52% { transform: rotateX(94deg); z-index: 1; }
+            100% { transform: rotateX(180deg); z-index: 1; }
+        }
+
+        .envelope-monogram {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            width: clamp(1.7rem, 13cqw, 3.5rem);
+            height: auto;
+            pointer-events: none;
+            /* Center the visible lettering within the transparent image. */
+            translate: -49% -52.5%;
+            transition: transform 220ms ease;
+        }
+
+        .envelope:not(.is-opening):hover .envelope-monogram {
+            transform: scale(1.06);
+        }
+
+        .hint {
+            position: absolute;
+            z-index: 1;
+            top: 71%;
+            inset-inline: 10%;
+            margin: 0;
+            font-size: clamp(1rem, 4.25cqw, 1.35rem);
+            font-weight: 500;
+            line-height: 1.18;
+            text-shadow: 0 1px 6px #25271d, 0 1px 14px #25271d;
+        }
+
+        .hint span {
+            display: block;
+        }
+
+        .invitation-page {
+            --paper: #f8f6f1;
+            --wine: #721f2b;
+            --brown-ink: #593d2e;
+            --heart-shape: polygon(
+                50% 96%, 17% 65%, 8% 54%, 3% 45%, 1% 36%, 2% 27%,
+                6% 19%, 12% 13%, 20% 9%, 28% 8%, 36% 10%, 44% 15%, 50% 23%,
+                56% 15%, 64% 10%, 72% 8%, 80% 9%, 88% 13%, 94% 19%, 98% 27%,
+                99% 36%, 97% 45%, 92% 54%, 83% 65%
+            );
+            z-index: 2;
+            background: var(--paper);
+            color: #282922;
+        }
+
+        .invitation-page:not([hidden]) {
+            animation: reveal-invitation 520ms ease-in-out both;
+        }
+
+        .invitation-content {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            min-height: min(47.5rem, 94svh);
+            padding-block: clamp(5.5rem, 23cqw, 7rem);
+            background: #d4d0bf;
+        }
+
+        .invitation-content::before,
+        .invitation-content::after {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            content: "";
+        }
+
+        .invitation-content::before {
+            z-index: -2;
+            background: url("wedding-swans.png") center top / cover no-repeat;
+            transform-origin: 50% 28%;
+        }
+
+        .invitation-content::after {
+            z-index: -1;
+            background:
+                linear-gradient(to top, #22271f66, transparent 26%),
+                radial-gradient(ellipse 66% 30%, #20291d40, transparent);
+        }
+
+        @keyframes invitation-swans-drift {
+            from { transform: scale(1.02); }
+            to { transform: translate3d(-0.7%, 0.6%, 0) scale(1.055); }
+        }
+
+        .invitation-names {
+            width: min(94%, 28.75rem);
+            margin: 0;
+        }
+
+        .invitation-names img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 1px 3px #20281c99);
+        }
+
+        .invitation-scroll-cue {
+            position: absolute;
+            inset-inline: 0;
+            bottom: clamp(1.35rem, 6cqw, 2.4rem);
+            display: grid;
+            justify-items: center;
+            gap: 0.5rem;
+            width: max-content;
+            max-width: calc(100% - 2rem);
+            margin-inline: auto;
+            padding: 0.25rem 0.6rem;
+            border: 0;
+            background: transparent;
+            color: #fffaf0;
+            font: 400 clamp(1rem, 5.2cqw, 1.44rem)/1.1 "Cormorant Garamond", "Times New Roman", serif;
+            letter-spacing: 0.035em;
+            text-shadow: 0 1px 5px #251f17bb;
+            cursor: pointer;
+        }
+
+        .invitation-scroll-cue:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+        }
+
+        .invitation-scroll-arrows {
+            position: relative;
+            width: 3.5rem;
+            height: 2rem;
+        }
+
+        .invitation-scroll-arrows::before,
+        .invitation-scroll-arrows::after {
+            position: absolute;
+            inset: 0 0 auto;
+            height: 1.4rem;
+            background: currentColor;
+            clip-path: polygon(0 0, 50% 90%, 100% 0, 100% 6%, 50% 96%, 0 6%);
+            content: "";
+        }
+
+        .invitation-scroll-arrows::after {
+            top: 0.55rem;
+        }
+
+        @keyframes invitation-scroll-motion {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(0.42rem); }
+        }
+
+        .wedding-section {
+            padding: clamp(3.5rem, 15cqw, 5.5rem) max(1.25rem, 8cqw);
+        }
+
+        .wedding-section + .wedding-section:not(.wedding-program, .wedding-venue, .wedding-rsvp) {
+            padding-top: clamp(1.5rem, 6cqw, 2.25rem);
+        }
+
+        .wedding-section h2 {
+            margin: 0;
+            color: var(--brown-ink);
+            font-size: clamp(2rem, 10cqw, 3.3rem);
+            font-weight: 400;
+            line-height: 0.92;
+            letter-spacing: -0.055em;
+            text-wrap: balance;
+        }
+
+        .wedding-section p {
+            margin: 1rem auto 0;
+            max-width: 35ch;
+            font-size: clamp(1rem, 4.3cqw, 1.22rem);
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .wedding-section .script-heading {
+            font-family: "Great Vibes", "Segoe Script", cursive;
+            font-synthesis: none;
+            font-size: clamp(2.15rem, 10cqw, 3.2rem);
+            letter-spacing: normal;
+            line-height: 1.1;
+        }
+
+        .wedding-image {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .wedding-locket {
+            margin: 1.75rem min(-1.25rem, -8cqw) 0;
+        }
+
+        .wedding-date {
+            display: block;
+            margin: 0.5rem 0 1rem;
+            color: var(--brown-ink);
+            font-size: clamp(2rem, 9.8cqw, 3.15rem);
+            line-height: 1;
+        }
+
+        .wedding-week {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        .wedding-week li {
+            display: grid;
+            place-items: center;
+            min-width: min(9.25cqw, 1.85rem);
+            min-height: 1.85rem;
+            font-size: 1rem;
+        }
+
+        .wedding-week .selected-day {
+            position: relative;
+            isolation: isolate;
+            padding-bottom: 0.14rem;
+            color: var(--paper);
+        }
+
+        .wedding-week .selected-day::before {
+            position: absolute;
+            z-index: -1;
+            inset: -0.1rem;
+            background: var(--wine);
+            clip-path: var(--heart-shape);
+            content: "";
+        }
+
+        .wedding-countdown {
+            margin: 1.6rem auto 0;
+            color: var(--brown-ink);
+        }
+
+        .wedding-countdown-units {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.35rem;
+            width: min(100%, 19rem);
+            margin: 0.65rem auto 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .wedding-countdown-units:not([hidden]) {
+            display: grid;
+        }
+
+        .wedding-countdown-units li + li {
+            border-inline-start: 1px solid #721f2b38;
+        }
+
+        .wedding-countdown-units strong,
+        .wedding-countdown-units span {
+            display: block;
+        }
+
+        .wedding-countdown-units strong {
+            font-size: clamp(1.55rem, 7.5cqw, 2.4rem);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .wedding-countdown-units span {
+            margin-top: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        .wedding-gallery {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            margin-top: clamp(1.7rem, 9cqw, 2.8rem);
+            padding-block: 1.55rem 1.65rem;
+        }
+
+        .wedding-polaroid {
+            flex: 0 0 54%;
+            min-width: 0;
+            margin: 0;
+            padding: clamp(0.35rem, 1.7cqw, 0.6rem);
+            background: #fff;
+            box-shadow: 0 0.4rem 0.85rem #35281e26;
+            transform: rotate(-10deg);
+        }
+
+        .wedding-polaroid + .wedding-polaroid {
+            margin-top: clamp(0.8rem, 6cqw, 1.9rem);
+            margin-inline-start: -4.5%;
+            transform: rotate(10deg);
+        }
+
+        .wedding-polaroid-photo {
+            aspect-ratio: 4 / 5;
+            /* Sample the photographs inside the original collage's paper frames. */
+            background: url("wedding-gallery.webp") var(--polaroid-photo-position) / 295.38% 157.54% no-repeat;
+        }
+
+        .wedding-polaroid figcaption {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: clamp(3rem, 13cqw, 4rem);
+            padding-top: 0.3rem;
+            color: var(--brown-ink);
+            font: 400 clamp(1.05rem, 4.9cqw, 1.5rem)/1 "Great Vibes", "Segoe Script", cursive;
+            font-synthesis: none;
+        }
+
+        .wedding-polaroid:first-child figcaption {
+            justify-items: start;
+            padding-inline-start: 0.12rem;
+            font-size: clamp(1.45rem, 6.6cqw, 2.1rem);
+        }
+
+        @supports (mask-image: url("wedding-polaroid-love.png")) {
+            @media (forced-colors: none) {
+                .wedding-polaroid figcaption span {
+                    position: absolute;
+                    width: 1px;
+                    height: 1px;
+                    overflow: hidden;
+                    clip-path: inset(50%);
+                    white-space: nowrap;
+                }
+
+                .wedding-polaroid figcaption::before {
+                    width: var(--polaroid-caption-width);
+                    aspect-ratio: var(--polaroid-caption-ratio);
+                    background: currentColor;
+                    mask: var(--polaroid-caption-mask);
+                    content: "";
+                }
+
+                .wedding-polaroid:first-child figcaption {
+                    --polaroid-caption-width: 68%;
+                    --polaroid-caption-ratio: 1272 / 594;
+                    --polaroid-caption-mask: url("wedding-polaroid-love.png") 50% 48.12% / 139.47% 149.33% no-repeat;
+                }
+
+                .wedding-polaroid + .wedding-polaroid figcaption {
+                    --polaroid-caption-width: 88%;
+                    --polaroid-caption-ratio: 1827 / 328;
+                    --polaroid-caption-mask: url("wedding-polaroid-starts.png") 57.10% 51.52% / 118.88% 220.73% no-repeat;
+                }
+            }
+        }
+
+        .wedding-action {
+            display: inline-grid;
+            place-items: center;
+            width: min(100%, 17rem);
+            min-height: 3rem;
+            margin-top: 1rem;
+            padding: 0.55rem 1rem;
+            border: 1px solid transparent;
+            background: var(--wine);
+            color: #fffaf0;
+            font: inherit;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .wedding-action:hover {
+            background: #591521;
+        }
+
+        .wedding-action:focus-visible {
+            outline: 2px solid var(--wine);
+            outline-offset: 3px;
+        }
+
+        .wedding-venue {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            place-items: center;
+            min-height: clamp(29rem, 150cqw, 42rem);
+            background: #4a413b;
+            color: #fffaf0;
+        }
+
+        .wedding-venue-photo,
+        .wedding-venue::after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wedding-venue-photo {
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .wedding-venue::after {
+            z-index: -1;
+            background: linear-gradient(180deg, #30262063, #2a221db0 58%, #1f1915a8);
+            pointer-events: none;
+            content: "";
+        }
+
+        .wedding-venue-content {
+            display: grid;
+            justify-items: center;
+            gap: clamp(1.3rem, 6.4cqw, 2.15rem);
+            width: min(100%, 24rem);
+            text-shadow: 0 1px 5px #241b18b3;
+        }
+
+        .wedding-venue h2 {
+            color: inherit;
+        }
+
+        .wedding-venue address {
+            font-style: normal;
+        }
+
+        .wedding-venue address strong {
+            display: block;
+            font-size: clamp(1.35rem, 6.5cqw, 2rem);
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .wedding-venue address p {
+            margin-top: 0.65rem;
+        }
+
+        .wedding-venue .wedding-action {
+            width: 100%;
+            margin-top: 0;
+            border-radius: 999px;
+            background: var(--brown-ink);
+            font-size: clamp(0.9rem, 4.1cqw, 1.16rem);
+            letter-spacing: 0.045em;
+            text-shadow: none;
+            text-transform: uppercase;
+        }
+
+        .wedding-venue .wedding-action:hover {
+            background: #493124;
+        }
+
+        .wedding-venue .wedding-action:focus-visible {
+            outline-color: #fffaf0;
+        }
+
+        @supports (mask-image: url("wedding-program-card.png")) and (mix-blend-mode: screen) {
+            @media (forced-colors: none) {
+                .wedding-section .wedding-calligraphy-heading {
+                    width: 100%;
+                    font-size: 0;
+                }
+
+                .wedding-calligraphy-heading::before {
+                    display: block;
+                    width: var(--calligraphy-width, min(94%, 21rem));
+                    aspect-ratio: var(--calligraphy-ratio);
+                    margin-inline: auto;
+                    background: var(--calligraphy-background, currentColor);
+                    mask: var(--calligraphy-mask, none);
+                    filter: var(--calligraphy-filter, none);
+                    content: "";
+                }
+
+                .wedding-program-heading {
+                    --calligraphy-ratio: 736 / 180;
+                    --calligraphy-mask: url("wedding-program-card.png") 53.98% 9.69% / 115.35% 1028.33% no-repeat;
+                }
+
+                .wedding-venue-heading {
+                    --calligraphy-ratio: 940 / 174;
+                    --calligraphy-background: url("wedding-venue-heading.png") 50% 75.17% / 136.17% 185.63% no-repeat;
+                    --calligraphy-filter: grayscale(1) contrast(1.58);
+                    mix-blend-mode: screen;
+                }
+
+                .wedding-attire-heading {
+                    --calligraphy-width: min(67%, 15.5rem);
+                    --calligraphy-ratio: 725 / 224;
+                    --calligraphy-background: url("wedding-attire-heading.png") 43.65% 72.5% / 117.38% 153.57% no-repeat;
+                    --calligraphy-filter: contrast(1.32);
+                    mix-blend-mode: multiply;
+                }
+            }
+        }
+
+        .wedding-timeline-track {
+            --timeline-icon-size: clamp(2.4rem, 11cqw, 3.2rem);
+            --timeline-time-size: clamp(1.65rem, 6.8cqw, 2.25rem);
+            --timeline-gap: 0.8rem;
+            --timeline-dot-top: calc(var(--timeline-icon-size) + 0.35rem + var(--timeline-time-size) / 2);
+            position: relative;
+            margin-top: clamp(1.35rem, 6cqw, 2rem);
+        }
+
+        .wedding-timeline {
+            display: grid;
+            gap: var(--timeline-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .wedding-timeline li {
+            position: relative;
+        }
+
+        .wedding-timeline-event {
+            display: grid;
+            justify-items: center;
+            gap: 0.35rem;
+            width: calc(50% - 0.7rem);
+        }
+
+        .wedding-timeline li:nth-child(even) .wedding-timeline-event {
+            margin-inline-start: auto;
+        }
+
+        .wedding-timeline-icon {
+            width: var(--timeline-icon-size);
+            aspect-ratio: 1;
+            background: var(--brown-ink);
+            /* Each icon uses a 204px square from the original 849 × 1851 artwork. */
+            mask: url("wedding-program-card.png") var(--timeline-icon-position) / 416.18% 907.35% no-repeat;
+        }
+
+        .wedding-timeline time {
+            color: var(--brown-ink);
+            font-size: var(--timeline-time-size);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .wedding-timeline-event p {
+            margin: 0;
+        }
+
+        .wedding-timeline li:not(:last-child)::after {
+            position: absolute;
+            top: var(--timeline-dot-top);
+            bottom: calc(0px - var(--timeline-gap) - var(--timeline-dot-top));
+            left: 50%;
+            width: 1px;
+            background: #593d2e66;
+            translate: -50% 0;
+            pointer-events: none;
+            content: "";
+        }
+
+        .wedding-timeline-dot {
+            position: absolute;
+            z-index: 1;
+            top: var(--timeline-dot-top);
+            left: 50%;
+            width: 0.42rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--brown-ink);
+            translate: -50% -50%;
+        }
+
+        .wedding-timeline-heart {
+            position: absolute;
+            z-index: 2;
+            top: var(--timeline-dot-top);
+            left: 50%;
+            width: clamp(0.75rem, 3.8cqw, 1.05rem);
+            aspect-ratio: 1;
+            background: var(--brown-ink);
+            clip-path: var(--heart-shape);
+            translate: -50% -50%;
+            pointer-events: none;
+        }
+
+        .wedding-attire {
+            margin-top: 1.5rem;
+            mix-blend-mode: multiply;
+        }
+
+        .wedding-rsvp {
+            --rsvp-brown: #342219;
+            --rsvp-top-curve: clamp(7.5rem, 44cqw, 13rem);
+            --rsvp-bottom-curve: clamp(3.5rem, 16cqw, 5.25rem);
+            --rsvp-lace-overhang: clamp(1.7rem, 9cqw, 2.7rem);
+            padding: clamp(2rem, 8cqw, 3rem) 0 var(--rsvp-lace-overhang);
+        }
+
+        .wedding-rsvp-shell {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .wedding-rsvp-shell::before {
+            position: absolute;
+            inset-inline: 0;
+            bottom: calc(0px - var(--rsvp-lace-overhang));
+            width: 100%;
+            aspect-ratio: 2082 / 454;
+            background: var(--rsvp-brown);
+            /* Align the openwork border with the sides of the arched card. */
+            mask: url("wedding-rsvp-lace.png") 50% 53.70% / 104.32% 159.47% no-repeat;
+            pointer-events: none;
+            content: "";
+        }
+
+        .wedding-rsvp-card {
+            position: relative;
+            padding: clamp(7rem, 34cqw, 10.5rem) max(1.35rem, 8.5cqw) clamp(4.5rem, 20cqw, 6.45rem);
+            border-radius: 50% / var(--rsvp-top-curve) var(--rsvp-top-curve) var(--rsvp-bottom-curve) var(--rsvp-bottom-curve);
+            background: linear-gradient(180deg, #483126, var(--rsvp-brown));
+            color: #fff9ee;
+        }
+
+        @supports (mask-image: url("wedding-rsvp-emboss.png")) {
+            .wedding-rsvp-emboss {
+                position: absolute;
+                top: clamp(2.85rem, 13cqw, 4rem);
+                left: 50%;
+                width: min(62%, 18rem);
+                aspect-ratio: 1929 / 316;
+                translate: -50% 0;
+                pointer-events: none;
+            }
+
+            .wedding-rsvp-emboss::before,
+            .wedding-rsvp-emboss::after {
+                position: absolute;
+                inset: 0;
+                mask: url("wedding-rsvp-emboss.png") 49.79% 47.06% / 112.60% 229.11% no-repeat;
+                content: "";
+            }
+
+            .wedding-rsvp-emboss::before {
+                background: #170c0785;
+                translate: 0 0.55px;
+            }
+
+            .wedding-rsvp-emboss::after {
+                background: #e8bc9838;
+                translate: 0 -0.55px;
+            }
+        }
+
+        .wedding-rsvp-card h2 {
+            color: inherit;
+        }
+
+        .wedding-rsvp-form {
+            display: block;
+            width: 100%;
+            margin-top: 1.5rem;
+            border: 0;
+            /* Keep the browser from adding a white canvas behind the transparent form. */
+            color-scheme: light;
+        }
+
+        .wedding-contact-details {
+            width: min(100%, 13rem);
+        }
+
+        .wedding-contact-details + .wedding-contact-details {
+            margin-top: 0.55rem;
+        }
+
+        .wedding-contact-details a {
+            display: block;
+            padding: 0.7rem 1.15rem;
+            border: 1px solid var(--brown-ink);
+            border-radius: 999px;
+            background: var(--brown-ink);
+            color: var(--paper);
+            text-decoration: none;
+        }
+
+        .wedding-contact-details a:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -4px;
+        }
+
+        .wedding-footer {
+            display: grid;
+            place-items: center;
+            min-height: 11rem;
+            padding: 1.5rem;
+            background:
+                linear-gradient(#19151282, #191512a6),
+                url("wedding-gallery.webp") 10% 36% / 210% auto no-repeat #491522;
+            color: #fff6e8;
+            font: 400 clamp(2rem, 10cqw, 3.25rem)/1.1 "Great Vibes", "Segoe Script", cursive;
+        }
+
+        .wedding-music-toggle {
+            position: fixed;
+            z-index: 4;
+            right: max(0.9rem, env(safe-area-inset-right));
+            bottom: max(0.9rem, env(safe-area-inset-bottom));
+            width: 2.75rem;
+            height: 2.75rem;
+            padding: 0;
+            border: 1px solid #593d2e40;
+            border-radius: 50%;
+            background: #f4e6d1;
+            color: #342219;
+            box-shadow: 0 0.2rem 0.8rem #34221938;
+            cursor: pointer;
+        }
+
+        .wedding-music-toggle::before {
+            display: block;
+            width: 0.7rem;
+            height: 0.875rem;
+            margin: auto;
+            background: currentColor;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            content: "";
+        }
+
+        .wedding-music-toggle[data-playing="true"]::before {
+            width: 0.625rem;
+            border-inline: 0.2rem solid currentColor;
+            background: transparent;
+            clip-path: none;
+        }
+
+        .wedding-music-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -5px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .invitation-page:not([hidden]) .invitation-content::before {
+                animation: invitation-swans-drift 8s ease-in-out infinite alternate;
+            }
+
+            .invitation-scroll-arrows {
+                animation: invitation-scroll-motion 2s ease-in-out infinite;
+            }
+
+            .wedding-reveal {
+                opacity: 0;
+                transform: translateY(1.15rem);
+                transition: opacity 660ms ease, transform 680ms cubic-bezier(.2, .7, .2, 1);
+            }
+
+            .wedding-reveal.is-visible,
+            .wedding-reveal:focus-within {
+                opacity: 1;
+                transform: none;
+            }
+
+            .wedding-timeline li:nth-child(2) { --event-reveal-delay: 0.1s; }
+            .wedding-timeline li:nth-child(3) { --event-reveal-delay: 0.2s; }
+            .wedding-timeline li:nth-child(4) { --event-reveal-delay: 0.3s; }
+
+            .wedding-timeline-event .wedding-reveal {
+                transition-delay: var(--event-reveal-delay, 0s);
+            }
+
+            .wedding-timeline-event p.wedding-reveal {
+                transition-delay: calc(var(--event-reveal-delay, 0s) + 0.14s);
+            }
+        }
+
+        @keyframes reveal-invitation {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 35rem) and (orientation: portrait) {
+            body {
+                padding: 0;
+            }
+
+            .cover,
+            .invitation-page {
+                width: 100%;
+            }
+
+            .cover,
+            .invitation-content {
+                min-height: 100svh;
+            }
+
+            .scene {
+                top: max(-7cqw, calc(22svh - 44.4cqw));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .envelope-monogram {
+                transition: none;
+            }
+
+            .invitation-page:not([hidden]) {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="cover" id="cover">
+        <div class="scene">
+            <img src="wedding-cover.jpg" alt="" width="1080" height="1812">
+            <h1 tabindex="-1"><span>ПРИГЛАШАЕМ</span> <span>НА СВАДЬБУ</span></h1>
+            <a class="envelope" href="#invitation" aria-label="Открыть свадебное приглашение"
+               aria-describedby="envelope-hint">
+                <span class="envelope-interior" aria-hidden="true">
+                    <span class="envelope-paper"><span class="envelope-paper-center"></span></span>
+                </span>
+                <span class="envelope-pocket" aria-hidden="true"></span>
+                <span class="envelope-flap" aria-hidden="true">
+                    <span class="envelope-flap-front">
+                        <img class="envelope-monogram" src="wedding-monogram.png" alt="" width="1122" height="1402">
+                    </span>
+                    <span class="envelope-flap-back"></span>
+                </span>
+            </a>
+            <p class="hint" id="envelope-hint">
+                <span>Нажмите на конверт,</span> <span>чтобы открыть приглашение</span>
+            </p>
+        </div>
+    </main>
+
+    <main class="invitation-page" id="invitation" hidden>
+        <div class="invitation-content">
+            <h1 class="invitation-names" tabindex="-1" aria-label="Свадебное приглашение Булата и Илины">
+                <img src="wedding-names.png" alt="" width="1697" height="927">
+            </h1>
+            <button class="invitation-scroll-cue" type="button">
+                ЛИСТАЙТЕ ВНИЗ
+                <span class="invitation-scroll-arrows" aria-hidden="true"></span>
+            </button>
+        </div>
+
+        <section class="wedding-section" aria-labelledby="wedding-guests-title">
+            <div data-reveal>
+                <h2 id="wedding-guests-title" tabindex="-1">ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ!</h2>
+                <p>Приглашаем Вас разделить с нами радость особенного для нас события и стать частью нашей семейной истории!</p>
+                <p>Совсем скоро состоится наша СВАДЬБА! И мы не представляем праздник без Вас, близких и дорогих нам людей.</p>
+            </div>
+            <div class="wedding-locket" data-reveal aria-hidden="true">
+                <img class="wedding-image" src="wedding-locket-initials.png" alt="" width="1920" height="819" loading="lazy">
+            </div>
+        </section>
+
+        <section class="wedding-section" aria-labelledby="wedding-date-title">
+            <div data-reveal>
+                <h2 class="script-heading" id="wedding-date-title">Дата</h2>
+                <time class="wedding-date" id="wedding-date" datetime="2027-04-24" aria-label="24 апреля 2027 года">24 · 04 · 2027</time>
+                <ul class="wedding-week" aria-label="День свадьбы — суббота">
+                    <li>пн</li><li>вт</li><li>ср</li><li>чт</li><li>пт</li>
+                    <li class="selected-day" aria-current="date">сб</li><li>вс</li>
+                </ul>
+                <div class="wedding-countdown" id="wedding-countdown" role="timer"
+                     aria-labelledby="wedding-countdown-heading" hidden>
+                    <p id="wedding-countdown-heading">До свадьбы осталось</p>
+                    <ul class="wedding-countdown-units">
+                        <li><strong>0</strong> <span>дней</span></li>
+                        <li><strong>00</strong> <span>часов</span></li>
+                        <li><strong>00</strong> <span>минут</span></li>
+                        <li><strong>00</strong> <span>секунд</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wedding-gallery" data-reveal>
+                <figure class="wedding-polaroid" style="--polaroid-photo-position: 11.32% 34.76%">
+                    <div class="wedding-polaroid-photo" role="img" aria-label="Свадебная фата на чёрно-белом снимке"></div>
+                    <figcaption><span>Любовь</span></figcaption>
+                </figure>
+                <figure class="wedding-polaroid" style="--polaroid-photo-position: 82.87% 32.89%">
+                    <div class="wedding-polaroid-photo" role="img" aria-label="Два обручальных кольца на атласной ленте"></div>
+                    <figcaption><span>начинается<br>с нас!</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="wedding-section wedding-venue" aria-labelledby="wedding-place-title">
+            <img class="wedding-venue-photo" src="wedding-venue-voda.png" alt=""
+                 width="1125" height="750" loading="lazy">
+            <div class="wedding-venue-content">
+                <h2 class="wedding-calligraphy-heading wedding-venue-heading" id="wedding-place-title" data-reveal>Место торжества</h2>
+                <address data-reveal>
+                    <strong>Банкетный зал Voda</strong>
+                    <p>Казань<br>2-я Старо-Аракчинская ул., 11Б, корп. 3</p>
+                </address>
+                <a class="wedding-action" href="https://yandex.com/maps/org/voda/141207424087/" data-reveal
+                   target="_blank" rel="noopener noreferrer">Смотреть адрес на карте</a>
+            </div>
+        </section>
+
+        <section class="wedding-section wedding-program" aria-labelledby="wedding-program-title">
+            <h2 class="wedding-calligraphy-heading wedding-program-heading" id="wedding-program-title" data-reveal>Программа дня</h2>
+            <div class="wedding-timeline-track">
+                <ol class="wedding-timeline">
+                    <li>
+                        <div class="wedding-timeline-event">
+                            <span class="wedding-timeline-icon" style="--timeline-icon-position: 17.83% 21.01%" aria-hidden="true" data-reveal></span>
+                            <time id="wedding-start-time" datetime="17:00" data-reveal>17:00</time>
+                            <p data-reveal>Сбор гостей</p>
+                        </div>
+                        <span class="wedding-timeline-dot" aria-hidden="true"></span>
+                    </li>
+                    <li>
+                        <div class="wedding-timeline-event">
+                            <span class="wedding-timeline-icon" style="--timeline-icon-position: 82.64% 36.43%" aria-hidden="true" data-reveal></span>
+                            <time datetime="17:30" data-reveal>17:30</time>
+                            <p data-reveal>Начало мероприятия</p>
+                        </div>
+                        <span class="wedding-timeline-dot" aria-hidden="true"></span>
+                    </li>
+                    <li>
+                        <div class="wedding-timeline-event">
+                            <span class="wedding-timeline-icon" style="--timeline-icon-position: 20.16% 55.13%" aria-hidden="true" data-reveal></span>
+                            <time datetime="22:30" data-reveal>22:30</time>
+                            <p data-reveal>Завершение основной программы</p>
+                        </div>
+                        <span class="wedding-timeline-dot" aria-hidden="true"></span>
+                    </li>
+                    <li>
+                        <div class="wedding-timeline-event">
+                            <span class="wedding-timeline-icon" style="--timeline-icon-position: 82.02% 72.62%" aria-hidden="true" data-reveal></span>
+                            <time datetime="23:00" data-reveal>23:00</time>
+                            <p data-reveal>Окончание вечера</p>
+                        </div>
+                        <span class="wedding-timeline-dot" aria-hidden="true"></span>
+                    </li>
+                </ol>
+                <span class="wedding-timeline-heart" aria-hidden="true"></span>
+            </div>
+        </section>
+
+        <section class="wedding-section" aria-labelledby="wedding-attire-title">
+            <h2 class="wedding-calligraphy-heading wedding-attire-heading" id="wedding-attire-title" data-reveal>Дресс-код</h2>
+            <div data-reveal>
+                <p>Наша свадьба пройдет без дресс-кода, мы хотим, чтобы вы выбрали те наряды, в которых вам будет комфортно, у нас есть только две просьбы:</p>
+                <p>Пожалуйста, не выбирайте для своих образов белый цвет и ярко кислотные оттенки.</p>
+            </div>
+            <img class="wedding-image wedding-attire" src="wedding-attire-reference.png" alt="Примеры однотонных нарядов для гостей"
+                 width="698" height="1047" loading="lazy" data-reveal>
+        </section>
+
+        <section class="wedding-section wedding-rsvp" aria-labelledby="wedding-rsvp-title">
+            <div class="wedding-rsvp-shell" data-reveal>
+                <div class="wedding-rsvp-card">
+                    <span class="wedding-rsvp-emboss" aria-hidden="true"></span>
+                    <h2 id="wedding-rsvp-title">АНКЕТА ГОСТЯ</h2>
+                    <p>мы хотим позаботиться о вас и подготовиться к свадьбе сполна, ваши ответы очень помогут нам в этом. Пожалуйста, ответьте на вопросы до <time datetime="2027-02-01">01.02.2027</time>.</p>
+                    <iframe class="wedding-rsvp-form"
+                            src="https://forms.yandex.ru/u/6b1043d097a3777a0f562b96/?iframe=1&amp;theme=dark"
+                            name="ya-form-6b1043d097a3777a0f562b96"
+                            title="Анкета гостя"
+                            height="720"
+                            loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="wedding-section wedding-contacts" aria-labelledby="wedding-contacts-title" data-reveal>
+            <h2 id="wedding-contacts-title">КОНТАКТЫ</h2>
+            <p>если у вас возникли вопросы, звоните или пишите нам.</p>
+            <p class="wedding-contact-details">
+                <a href="tel:+79274262188" aria-label="Булат, позвонить">Булат</a>
+            </p>
+            <p class="wedding-contact-details">
+                <a href="tel:+79027184882" aria-label="Илина, позвонить">Илина</a>
+            </p>
+        </section>
+
+        <footer class="wedding-footer"><span data-reveal>Булат &amp; Илина</span></footer>
+    </main>
+
+    <audio id="wedding-music" src="christina-perri-a-thousand-years.mp3" preload="metadata" loop></audio>
+    <button class="wedding-music-toggle" type="button" aria-label="Включить музыку" hidden></button>
+
+    <script>
+        const cover = document.getElementById("cover");
+        const invitation = document.getElementById("invitation");
+        const envelope = cover.querySelector(".envelope");
+        const flap = envelope.querySelector(".envelope-flap");
+        const weddingMusic = document.getElementById("wedding-music");
+        const musicToggle = document.querySelector(".wedding-music-toggle");
+        weddingMusic.volume = 0.35;
+
+        function updateMusicToggle() {
+            const playing = !weddingMusic.paused;
+            musicToggle.hidden = invitation.hidden || Boolean(weddingMusic.error);
+            musicToggle.dataset.playing = String(playing);
+            musicToggle.setAttribute("aria-label", playing ? "Поставить музыку на паузу" : "Включить музыку");
+        }
+
+        function playWeddingMusic() {
+            if (!weddingMusic.error) weddingMusic.play().catch(updateMusicToggle);
+        }
+
+        for (const eventName of ["play", "pause", "error"]) {
+            weddingMusic.addEventListener(eventName, updateMusicToggle);
+        }
+
+        musicToggle.addEventListener("click", () => {
+            if (weddingMusic.paused) {
+                playWeddingMusic();
+            } else {
+                weddingMusic.pause();
+            }
+        });
+
+        function showCurrentPage(transition = false) {
+            const showInvitation = location.hash === "#invitation";
+            if (invitation.hidden === !showInvitation) return;
+
+            if (showInvitation && transition) {
+                const bounds = cover.getBoundingClientRect();
+                cover.style.setProperty("--exit-top", bounds.top + "px");
+                cover.style.setProperty("--exit-left", bounds.left + "px");
+                cover.style.setProperty("--exit-width", bounds.width + "px");
+            }
+
+            invitation.hidden = !showInvitation;
+            cover.inert = showInvitation;
+            if (!showInvitation) {
+                envelope.classList.remove("is-opening");
+                weddingMusic.pause();
+            }
+            updateMusicToggle();
+
+            const [fade] = showInvitation && transition ? invitation.getAnimations() : [];
+            cover.hidden = showInvitation && !fade;
+            if (fade) {
+                fade.finished.then(() => {
+                    if (!invitation.hidden) cover.hidden = true;
+                }, () => {});
+            }
+
+            const page = showInvitation ? invitation : cover;
+            page.querySelector("h1").focus({ preventScroll: true });
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+
+        envelope.addEventListener("click", async event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (envelope.classList.contains("is-opening")) return;
+
+            envelope.classList.add("is-opening");
+            playWeddingMusic();
+            await Promise.allSettled(flap.getAnimations().map(animation => animation.finished));
+            if (envelope.classList.contains("is-opening")) {
+                location.hash = "#invitation";
+            }
+        });
+
+        const navigation = performance.getEntriesByType("navigation")[0];
+        if (navigation?.type === "reload" && location.hash === "#invitation") {
+            const coverUrl = new URL(location.href);
+            coverUrl.hash = "";
+            history.scrollRestoration = "manual";
+            history.replaceState(history.state, "", coverUrl);
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        }
+
+        window.addEventListener("hashchange", () => showCurrentPage(true));
+        showCurrentPage();
+
+        const guestsHeading = document.getElementById("wedding-guests-title");
+        invitation.querySelector(".invitation-scroll-cue").addEventListener("click", () => {
+            guestsHeading.focus({ preventScroll: true });
+            guestsHeading.closest("section").scrollIntoView({ block: "start" });
+        });
+
+        if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            const observer = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            }, { rootMargin: "0px 0px -7% 0px" });
+
+            for (const element of invitation.querySelectorAll("[data-reveal]")) {
+                element.classList.add("wedding-reveal");
+                observer.observe(element);
+            }
+        }
+
+        const timelineTrack = invitation.querySelector(".wedding-timeline-track");
+        const timelineHeart = timelineTrack.querySelector(".wedding-timeline-heart");
+        const timelineDots = timelineTrack.querySelectorAll(".wedding-timeline-dot");
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        let heartProgress = null;
+        let heartFrame = null;
+
+        function queueTimelineHeart() {
+            if (heartFrame === null) heartFrame = requestAnimationFrame(updateTimelineHeart);
+        }
+
+        function updateTimelineHeart() {
+            heartFrame = null;
+            const bounds = timelineTrack.getBoundingClientRect();
+            if (!bounds.height) {
+                heartProgress = null;
+                return;
+            }
+
+            const firstDot = timelineDots[0].getBoundingClientRect();
+            const lastDot = timelineDots[timelineDots.length - 1].getBoundingClientRect();
+            const start = firstDot.top + firstDot.height / 2;
+            const travel = lastDot.top - firstDot.top;
+            const scrollPosition = window.innerHeight * 0.54 - start;
+            const target = Math.min(1, Math.max(0, scrollPosition / travel));
+            if (heartProgress === null || reducedMotion.matches || Math.abs(target - heartProgress) < 0.002) {
+                heartProgress = target;
+            } else {
+                heartProgress += (target - heartProgress) * 0.22;
+                queueTimelineHeart();
+            }
+
+            timelineHeart.style.top = `${start - bounds.top + heartProgress * travel}px`;
+        }
+
+        window.addEventListener("scroll", queueTimelineHeart, { passive: true });
+        window.addEventListener("resize", queueTimelineHeart);
+        window.addEventListener("hashchange", queueTimelineHeart);
+        queueTimelineHeart();
+
+        const countdown = document.getElementById("wedding-countdown");
+        const countdownHeading = document.getElementById("wedding-countdown-heading");
+        const countdownList = countdown.querySelector("ul");
+        const countdownItems = countdownList.querySelectorAll("li");
+        const weddingDate = document.getElementById("wedding-date").dateTime;
+        const startTime = document.getElementById("wedding-start-time").dateTime;
+        const weddingStart = Date.parse(`${weddingDate}T${startTime}:00+03:00`);
+        const pluralRules = new Intl.PluralRules("ru");
+        const countdownUnits = [
+            { seconds: 86400, labels: { one: "день", few: "дня", many: "дней" } },
+            { seconds: 3600, labels: { one: "час", few: "часа", many: "часов" } },
+            { seconds: 60, labels: { one: "минута", few: "минуты", many: "минут" } },
+            { seconds: 1, labels: { one: "секунда", few: "секунды", many: "секунд" } }
+        ];
+
+        function updateWeddingCountdown() {
+            let remaining = Math.ceil((weddingStart - Date.now()) / 1000);
+            if (remaining <= 0) {
+                countdownHeading.textContent = "День свадьбы наступил!";
+                countdownList.hidden = true;
+                return false;
+            }
+
+            for (const [index, unit] of countdownUnits.entries()) {
+                const value = Math.floor(remaining / unit.seconds);
+                remaining %= unit.seconds;
+                const [number, label] = countdownItems[index].children;
+                number.textContent = String(value).padStart(index === 0 ? 1 : 2, "0");
+                label.textContent = unit.labels[pluralRules.select(value)];
+            }
+            return true;
+        }
+
+        if (Number.isFinite(weddingStart)) {
+            countdown.hidden = false;
+            if (updateWeddingCountdown()) {
+                const countdownInterval = setInterval(() => {
+                    if (!updateWeddingCountdown()) clearInterval(countdownInterval);
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
