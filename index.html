@@ -342,6 +342,10 @@
             margin: 0;
         }
 
+        .invitation-names:focus {
+            outline: none;
+        }
+
         .invitation-names img {
             display: block;
             width: 100%;
@@ -705,42 +709,49 @@
             outline-color: #fffaf0;
         }
 
-        @supports (mask-image: url("wedding-program-card.png")) and (mix-blend-mode: screen) {
+        .wedding-heading-artwork {
+            display: none;
+        }
+
+        @media (forced-colors: none) {
+            .wedding-venue-heading,
+            .wedding-attire-heading {
+                --calligraphy-width: min(94%, 21rem);
+                font-family: "Great Vibes", "Segoe Script", cursive;
+            }
+
+            .wedding-attire-heading {
+                --calligraphy-width: min(67%, 15.5rem);
+            }
+
+            .wedding-section .wedding-calligraphy-heading.has-wedding-heading-artwork {
+                width: 100%;
+                font-size: 0;
+            }
+
+            .wedding-heading-artwork {
+                display: block;
+                width: var(--calligraphy-width);
+                height: auto;
+                margin-inline: auto;
+            }
+        }
+
+        @supports (mask-image: url("wedding-program-card.png")) {
             @media (forced-colors: none) {
-                .wedding-section .wedding-calligraphy-heading {
+                .wedding-section .wedding-program-heading {
                     width: 100%;
                     font-size: 0;
                 }
 
-                .wedding-calligraphy-heading::before {
+                .wedding-program-heading::before {
                     display: block;
-                    width: var(--calligraphy-width, min(94%, 21rem));
-                    aspect-ratio: var(--calligraphy-ratio);
+                    width: min(94%, 21rem);
+                    aspect-ratio: 736 / 180;
                     margin-inline: auto;
-                    background: var(--calligraphy-background, currentColor);
-                    mask: var(--calligraphy-mask, none);
-                    filter: var(--calligraphy-filter, none);
+                    background: currentColor;
+                    mask: url("wedding-program-card.png") 53.98% 9.69% / 115.35% 1028.33% no-repeat;
                     content: "";
-                }
-
-                .wedding-program-heading {
-                    --calligraphy-ratio: 736 / 180;
-                    --calligraphy-mask: url("wedding-program-card.png") 53.98% 9.69% / 115.35% 1028.33% no-repeat;
-                }
-
-                .wedding-venue-heading {
-                    --calligraphy-ratio: 940 / 174;
-                    --calligraphy-background: url("wedding-venue-heading.png") 50% 75.17% / 136.17% 185.63% no-repeat;
-                    --calligraphy-filter: grayscale(1) contrast(1.58);
-                    mix-blend-mode: screen;
-                }
-
-                .wedding-attire-heading {
-                    --calligraphy-width: min(67%, 15.5rem);
-                    --calligraphy-ratio: 725 / 224;
-                    --calligraphy-background: url("wedding-attire-heading.png") 43.65% 72.5% / 117.38% 153.57% no-repeat;
-                    --calligraphy-filter: contrast(1.32);
-                    mix-blend-mode: multiply;
                 }
             }
         }
@@ -1325,6 +1336,53 @@
 
         window.addEventListener("hashchange", () => showCurrentPage(true));
         showCurrentPage();
+
+        function renderCalligraphy(headingId, { source, left, top, width, height, paper, ink }) {
+            const heading = document.getElementById(headingId);
+            const image = new Image();
+
+            image.addEventListener("load", () => {
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                const context = canvas.getContext("2d");
+                if (!context) return;
+
+                context.drawImage(image, left, top, width, height, 0, 0, width, height);
+                let artwork;
+                try {
+                    artwork = context.getImageData(0, 0, width, height);
+                } catch {
+                    // The text heading is still available when a browser blocks local pixel access.
+                    return;
+                }
+
+                const pixels = artwork.data;
+                for (let offset = 0; offset < pixels.length; offset += 4) {
+                    const luminance = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
+                    pixels[offset + 3] = 255 * (luminance - paper) / (ink - paper);
+                }
+
+                context.putImageData(artwork, 0, 0);
+                context.globalCompositeOperation = "source-in";
+                context.fillStyle = getComputedStyle(heading).color;
+                context.fillRect(0, 0, width, height);
+
+                canvas.className = "wedding-heading-artwork";
+                canvas.setAttribute("aria-hidden", "true");
+                heading.append(canvas);
+                heading.classList.add("has-wedding-heading-artwork");
+            }, { once: true });
+
+            image.src = source;
+        }
+
+        renderCalligraphy("wedding-place-title", {
+            source: "wedding-venue-heading.png", left: 170, top: 112, width: 940, height: 174, paper: 47, ink: 246
+        });
+        renderCalligraphy("wedding-attire-title", {
+            source: "wedding-attire-heading.png", left: 63, top: 87, width: 725, height: 224, paper: 221, ink: 80
+        });
 
         const guestsHeading = document.getElementById("wedding-guests-title");
         invitation.querySelector(".invitation-scroll-cue").addEventListener("click", () => {
